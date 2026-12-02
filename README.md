@@ -32,6 +32,7 @@
 
 | Проект | Что сделано |
 |---|---|
+| **CCNA-labs: OSPF и Floating Static Routes** (Packet Tracer) | Анализ таблиц маршрутизации OSPF (`AD`/`Cost`) и выбора маршрута (Longest Prefix Match, default route), настройка резервных статических маршрутов (Floating Static Routes с повышенной AD) и транзитной маршрутизации через резервный канал провайдера, проверка отказоустойчивости при отключении основного линка через `ping` и `tracert` |
 | **CCNA-labs: EtherChannel и балансировка** (Packet Tracer) | Агрегирование L2-транков по LACP (`active`) и PAgP (`desirable`), настройка статического L3 EtherChannel (`no switchport`, `mode on`) и статической маршрутизации между подсетями, перевод алгоритма балансировки с `src-mac` на `src-dst-ip` |
 | **CCNA-labs: PVST+ и Rapid PVST+ (RSTP)** (Packet Tracer) | Балансировка Primary/Secondary Root Bridge для разных VLAN, влияние `cost` и `port-priority` на выбор Root Port, настройка типов линков RSTP (`point-to-point`/`shared`), анализ `Backup`-порта на Root Bridge, настройка PortFast и BPDU Guard |
 | **CCNA-labs: VLAN, транки, ROAS и SVI** (Packet Tracer) | Сегментация на VLAN 10/20/30, 802.1Q-транки с фильтрацией `allowed VLAN` и выделенным `native VLAN`, межвлановая маршрутизация через ROAS и L3-коммутатор (SVI, routed port `no switchport`, default route), проверка широковещательных доменов |
@@ -44,13 +45,13 @@
 
 ## Как ищу неисправности
 
-Понимаю, как трафик проходит по уровням модели OSI, и локализую проблему послойно: `speed`/`duplex`, VLAN/802.1Q-транки, STP/RSTP (роли портов, стоимость пути, блокировки), EtherChannel (LACP/PAgP, агрегация линков) и ARP на **L1–L2**; адресация, маски, SVI, статические маршруты и `next-hop` на **L3**.
+Понимаю, как трафик проходит по уровням модели OSI, и локализую проблему послойно: `speed`/`duplex`, VLAN/802.1Q-транки, STP/RSTP (роли портов, стоимость пути, блокировки), EtherChannel (LACP/PAgP, агрегация линков) и ARP на **L1–L2**; адресация, маски, SVI, статические и динамические маршруты (OSPF, AD, Floating Static Routes), `next-hop`, `ping` и `tracert` на **L3**.
 
 ## Навыки
 
 | | |
 |---|---|
-| **Сети** | TCP/IP, OSI, IPv4, VLSM, VLAN, 802.1Q (Trunk, Native VLAN), Inter-VLAN Routing (ROAS, SVI, L3-коммутация), STP (PVST+, Rapid PVST+ / RSTP, PortFast, BPDU Guard), EtherChannel (LACP, PAgP, L3 Static, load-balancing), статическая маршрутизация, ARP, TTL, speed/duplex, VPN |
+| **Сети** | TCP/IP, OSI, IPv4, VLSM, VLAN, 802.1Q (Trunk, Native VLAN), Inter-VLAN Routing (ROAS, SVI, L3-коммутация), STP (PVST+, Rapid PVST+ / RSTP, PortFast, BPDU Guard), EtherChannel (LACP, PAgP, L3 Static, load-balancing), статическая маршрутизация, Floating Static Routes (AD), OSPF, ARP, TTL, `tracert`, speed/duplex, VPN |
 | **Оборудование и ОС** | Cisco IOS, Cisco Packet Tracer, Huawei VRP, Huawei eNSP, Linux (Ubuntu / Debian, bash, systemd) |
 | **Инструменты и код** | Python, SQL (T-SQL), Git, GitHub, Markdown, техническая документация |
 | **Языки** | Русский — родной; английский — B1 (чтение технической документации) |
